@@ -423,7 +423,7 @@ func (w *WebDAV) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 		w.serveDir(rw, r, remote)
 		return
 	}
-	// Custom: standalone Plyr player page for GET /file.mp4?stream
+	// Custom: standalone OPlayer page for GET /file.mp4?stream
 	// (see stream.go). Runs behind rclone's auth like everything else.
 	if !isDir && serveStreamPage(rw, r, w.opt.HTTP.BaseURL) {
 		return
