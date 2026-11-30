@@ -264,7 +264,7 @@ header::after {
 	justify-content: center;
 	border: 1.5px solid rgba(255,255,255,0.3);
 	box-shadow: 0 0 14px rgba(255,100,100,0.3), inset 0 0 10px rgba(255,255,255,0.1);
-	animation: logoGlow 2.5s ease-in-out infinite;
+	animation: logoGlow 1.5s ease-in-out infinite;
 }
 @keyframes logoGlow {
 	0%, 100% {
@@ -429,6 +429,70 @@ main {
 	flex: 1 1 auto;
 	min-height: 0;
 }
+
+/* Grid view */
+.grid-view {
+	padding: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-content: flex-start;
+}
+.grid-view[hidden] { display: none; }
+.grid-tile {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 0 1 230px;
+	direction: ltr;
+	background: var(--rule-soft);
+	border: 1px solid var(--rule);
+	border-radius: 9px;
+	padding: 10px 12px;
+	text-decoration: none;
+	color: var(--text);
+	transition: background .12s, transform .12s;
+}
+.grid-tile:hover {
+	background: var(--hover);
+	transform: translateY(-1px);
+}
+.grid-tile .t-ico {
+	flex-shrink: 0;
+	width: 30px; height: 30px;
+}
+.grid-tile .t-ico svg { width: 100%; height: 100%; color: var(--accent); }
+.grid-tile.dir .t-ico svg { color: var(--accent2); }
+.grid-tile .t-main { min-width: 0; }
+.grid-tile .t-name {
+	font-size: 12.5px;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 150px;
+}
+.grid-tile .t-meta {
+	font-size: 10.5px;
+	color: var(--muted);
+}
+.grid-tile .t-zip {
+	margin-left: auto;
+	flex-shrink: 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+.grid-tile .t-zip svg { width: 14px; height: 14px; }
+.grid-empty {
+	color: var(--muted);
+	padding: 20px 0 40px;
+}
+
+.func-btn[aria-pressed="true"] {
+	background: rgba(255,255,255,0.3);
+	border-color: rgba(255,255,255,0.55);
+}
+
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 6px 14px; white-space: nowrap; }
 th {
@@ -737,11 +801,11 @@ footer::before {
 						<svg><use href="#logo-play"></use></svg>
 					</div>
 					<div>
-						<div class="logo-text">MediaVault</div>
-						<div class="logo-sub">Stream & Download Manager</div>
+						<div class="logo-text">XCloud</div>
+						<div class="logo-sub">BY SUNXSIAM</div>
 					</div>
 				</div>
-				<div class="eyebrow">Folder path</div>
+				<div class="eyebrow">• Folder path ↓</div>
 				<h1>
 					{{- range $i, $crumb := .Breadcrumb}}<a href="{{html $crumb.Link}}">{{html $crumb.Text}}</a>{{if ne $i 0}}/{{end}}{{end}}
 					{{- if not .DisableZip}}
@@ -751,7 +815,7 @@ footer::before {
 
 				<!-- Top Function Bar -->
 				<div class="function-bar">
-					<button class="func-btn" id="btn-grid" title="Grid view (coming soon)">
+					<button class="func-btn" id="btn-grid" title="Grid view">
 						<svg><use href="#icon-grid"></use></svg> Grid
 					</button>
 					<button class="func-btn" id="btn-list" title="List view">
@@ -775,8 +839,8 @@ footer::before {
 					<button class="toggle" id="toggle-files" aria-pressed="true" title="Show or hide files"><svg><use href="#file"></use></svg><b id="nfiles">{{.NumFiles}}</b> files</button>
 					<span class="total"><b><size>{{.TotalSize}}</size></b> total</span>
 				</div>
-				<div class="listing">
-					<table aria-describedby="summary">
+			<div class="listing">
+				<table aria-describedby="summary">
 						<thead>
 							<tr>
 								<th class="name" data-key="name">
@@ -807,9 +871,10 @@ footer::before {
 							<tr class="empty" hidden><td colspan="3"></td></tr>
 						</tbody>
 					</table>
-				</div>
+					<div class="grid-view" hidden></div>
 			</div>
-		</main>
+		</div>
+	</main>
 
 		<!-- ===== Beautiful Footer ===== -->
 		<footer>
@@ -818,10 +883,10 @@ footer::before {
 					<div class="logo-icon">
 						<svg><use href="#logo-play"></use></svg>
 					</div>
-					<span class="footer-brand-text">MediaVault <span class="footer-brand-sub">Your personal media streaming hub</span></span>
+					<span class="footer-brand-text">XCloud<span class="footer-brand-sub"><p></p>Personal WebDAV Server</span></span>
 				</div>
 				<div class="footer-copy">
-					<span>Made with <span class="footer-heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-heart"></use></svg></span> by MediaVault Team &copy; 2025. Powered by <a href="https://rclone.org" target="_blank">rclone</a> + <a href="https://oplayer.vercel.app" target="_blank">OPlayer</a>.</span>
+					<span>Made with <span class="footer-heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-heart"></use></svg></span> In 🇧🇩 &copy; 2027. Powered by <a href="https://rclone.org" target="_blank">Rclone</a> & <a href="https://ubuntu.com" target="_blank">Ubuntu</a>.</span>
 				</div>
 			</div>
 		</footer>
@@ -883,6 +948,106 @@ footer::before {
 			}
 			toggles.dirs.onclick = function() { toggle('dirs'); };
 			toggles.files.onclick = function() { toggle('files'); };
+
+			// ---- Grid / List / Top buttons ----
+			var listingEl = document.querySelector('.listing');
+			var gridEl = document.querySelector('.grid-view');
+			var btnGrid = document.getElementById('btn-grid');
+			var btnList = document.getElementById('btn-list');
+			var btnTop = document.getElementById('btn-top');
+			var gridReady = false;
+
+			function setView(name) {
+				btnGrid.setAttribute('aria-pressed', name == 'grid' ? 'true' : 'false');
+				btnList.setAttribute('aria-pressed', name == 'list' ? 'true' : 'false');
+				var tableEl = listingEl.querySelector('table');
+				if (name == 'grid') {
+					if (!gridReady) { buildGrid(); gridReady = true; }
+					filter();
+					tableEl.style.display = 'none';
+					gridEl.hidden = false;
+				} else {
+					tableEl.style.display = '';
+					gridEl.hidden = true;
+				}
+			}
+
+			// Render a grid tile from one table row; returns the tile element
+			function tileFromRow(tr) {
+				var tile = document.createElement('a');
+				tile.className = 'grid-tile' + (tr.classList.contains('dir') ? ' dir' : '');
+				var link = tr.querySelector('td.name > a:not(.zip)');
+				if (link) tile.href = link.getAttribute('href');
+				tile.setAttribute('title', (tr.classList.contains('dir') ? 'Open folder: ' : '') + (link ? link.textContent : ''));
+
+				var ico = document.createElement('span');
+				ico.className = 't-ico';
+				var useIco;
+				if (tr.classList.contains('dir')) { useIco = '#folder'; } else { useIco = '#file'; }
+				var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+				var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+				use.setAttribute('href', useIco);
+				svg.appendChild(use);
+				ico.appendChild(svg);
+				tile.appendChild(ico);
+
+				var main = document.createElement('span');
+				main.className = 't-main';
+				var name = document.createElement('span');
+				name.className = 't-name';
+				name.textContent = link ? link.textContent : '';
+				main.appendChild(name);
+				var meta = document.createElement('span');
+				meta.className = 't-meta';
+				if (tr.classList.contains('dir')) {
+					meta.textContent = 'Folder';
+				} else {
+					var sz = tr.querySelector('td.size');
+					meta.textContent = sz && sz.textContent.trim() != '—' && sz.textContent.trim() != '-' ? sz.textContent.trim() : '';
+				}
+				main.appendChild(meta);
+				tile.appendChild(main);
+
+				// Zip download for folders
+				var zipLink = tr.querySelector('td.name > a.zip');
+				if (zipLink) {
+					var z = document.createElement('a');
+					z.className = 't-zip';
+					z.href = zipLink.getAttribute('href');
+					z.title = 'Download folder as .zip';
+					var zs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+					var zu = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+					zu.setAttribute('href', '#zip-folder');
+					zs.appendChild(zu);
+					z.appendChild(zs);
+					tile.appendChild(z);
+				}
+				return tile;
+			}
+
+			function buildGrid() {
+				gridEl.innerHTML = '';
+				rows().forEach(function(tr) { gridEl.appendChild(tileFromRow(tr)); });
+			}
+
+			// Keep grid in sync with filter()
+			var _filter = filter;
+			filter = function() {
+				_filter();
+				if (gridReady) {
+					Array.prototype.slice.call(gridEl.children).forEach(function(tile) { tile.hidden = false; });
+					rows().forEach(function(tr, i) {
+						var tile = gridEl.children[i];
+						if (tile) tile.hidden = tr.hidden;
+					});
+				}
+			};
+
+			btnGrid.onclick = function() { setView('grid'); };
+			btnList.onclick = function() { setView('list'); };
+			btnTop.onclick = function() { listingEl.scrollTo({top: 0, behavior: 'smooth'}); };
+			btnList.setAttribute('aria-pressed', 'true');
+
 			// Sort by the column of th, toggling the direction on repeated clicks
 			function sortBy(th) {
 				var key = th.getAttribute('data-key');
